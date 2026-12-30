@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toán 9 - Bài 10: Căn bậc ba và Căn thức bậc ba</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX for crisp math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #fef3c7 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar on horizontal tab bar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .katex {
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-20">
+
+    <!-- ==================== MESSAGE TOAST (NO ALERT) ==================== -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- ==================== WELCOME / LOGIN MODAL ==================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-fade-in">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-br from-blue-600 via-sky-500 to-teal-400 p-6 text-white text-center relative">
+                <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl mx-auto flex items-center justify-center mb-3 shadow-inner">
+                    <i class="fa-solid fa-cube text-3xl text-white"></i>
+                </div>
+                <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold tracking-wide uppercase mb-2">Toán 9 • Kết nối tri thức</span>
+                <h1 class="text-2xl font-extrabold leading-tight">Bài 10: Căn bậc ba &amp; Căn thức bậc ba</h1>
+                <p class="text-sky-100 text-sm mt-1">Học tương tác • Tích điểm • Đua Top cùng bạn bè!</p>
+            </div>
+
+            <!-- Form -->
+            <div class="p-6 space-y-4">
+                <div>
+                    <label for="input-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Họ và tên của em <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input id="input-name" type="text" placeholder="Ví dụ: Nguyễn Minh Anh"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition text-base">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-class" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Lớp (tùy chọn)
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-school absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input id="input-class" type="text" placeholder="Ví dụ: 9A1"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition text-base">
+                    </div>
+                </div>
+
+                <p id="login-error" class="hidden text-sm text-rose-600 font-medium bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
+
+                <button id="btn-start" type="button"
+                    class="w-full btn-primary text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2 text-base">
+                    <span>Bắt đầu học ngay</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="text-xs text-center text-slate-500">
+                    Thành tích của em sẽ được lưu lại để so sánh trên Bảng xếp hạng.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY TOP HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+        <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <!-- Student Info -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 text-white flex items-center justify-center font-bold shadow shrink-0">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <p id="header-student-name" class="font-bold text-slate-800 text-sm sm:text-base truncate">Học sinh</p>
+                            <span id="header-student-class" class="text-[11px] font-semibold bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full shrink-0 hidden"></span>
+                        </div>
+                        <button id="btn-switch-student" class="text-[11px] text-blue-600 font-medium hover:underline">
+                            <i class="fa-solid fa-repeat mr-1"></i>Đổi học sinh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Score & Progress Badge -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-star text-amber-500"></i>
+                        <span id="header-score" class="font-extrabold text-amber-700 text-sm sm:text-base">0</span>
+                        <span class="text-xs text-amber-600 font-medium hidden sm:inline">điểm</span>
+                    </div>
+                    <button id="btn-open-leaderboard" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-trophy text-amber-500"></i>
+                        <span class="hidden sm:inline">Xếp hạng</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-2 flex items-center gap-2">
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+                <span id="progress-text" class="text-[11px] font-bold text-slate-600 whitespace-nowrap">0/15 nhiệm vụ (0%)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4">
+
+        <!-- Navigation Tabs (Mobile Horizontal Scroll) -->
+        <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4" aria-label="Các phần bài học">
+            <button data-tab="part1" class="tab-btn tab-active shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-slate-200 shadow-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-rocket"></i> Phần 1: Khám phá
+            </button>
+            <button data-tab="part2" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-slate-200 shadow-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-calculator"></i> Phần 2: MTCT
+            </button>
+            <button data-tab="part3" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-slate-200 shadow-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-square-root-variable"></i> Phần 3: Căn thức
+            </button>
+            <button data-tab="part4" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-slate-200 shadow-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-list-check"></i> Phần 4: Bài tập
+            </button>
+            <button data-tab="leaderboard" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-slate-200 shadow-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-ranking-star"></i> Bảng xếp hạng
+            </button>
+        </nav>
+
+        <!-- ==================== TAB 1: KHỞI ĐỘNG & KHÁM PHÁ ==================== -->
+        <section id="tab-part1" class="tab-panel space-y-5 animate-fade-in">
+            <!-- Hero Card -->
+            <div class="glass-card rounded-3xl p-5 shadow-md border-l-8 border-blue-500">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Phần 1 • Căn bậc ba của một số thực</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Khởi động &amp; Khám phá kiến thức</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Tương tự căn bậc hai ($x^2 = a$), hôm nay chúng ta cùng khám phá mối liên hệ giữa cạnh $x$ và thể tích $V = x^3$ của hình lập phương nhé!
+                </p>
+            </div>
+
+            <!-- Interactive Activity: Cube Table -->
+            <div class="glass-card rounded-3xl p-5 shadow-md">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-bolt"></i> Hoạt động 1 (+10 điểm)
+                        </span>
+                        <h3 class="font-bold text-lg text-slate-800 mt-1.5">Điền giá trị còn thiếu vào bảng</h3>
+                    </div>
+                    <span id="status-act1" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Chưa làm</span>
+                </div>
+
+                <p class="text-sm text-slate-600 mb-4">Kí hiệu $V$ là thể tích hình lập phương có cạnh $x$. Hãy thay dấu “?” bằng các giá trị thích hợp:</p>
+
+                <div class="overflow-hidden rounded-2xl border border-sky-200 mb-4">
+                    <table class="w-full text-center border-collapse">
+                        <thead>
+                            <tr class="bg-sky-50 text-sky-900 font-bold text-sm">
+                                <th class="py-3 px-2 border-r border-sky-200">Cạnh $x$</th>
+                                <th class="py-3 px-2 border-r border-sky-200">2</th>
+                                <th class="py-3 px-2 border-r border-sky-200">?</th>
+                                <th class="py-3 px-2">?</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white text-sm">
+                            <tr>
+                                <td class="py-3 px-2 font-bold text-slate-700 border-t border-r border-sky-200 bg-slate-50">Thể tích $V = x^3$</td>
+                                <td class="py-3 px-2 font-semibold text-blue-700 border-t border-r border-sky-200">8</td>
+                                <td class="py-3 px-2 border-t border-r border-sky-200">
+                                    <span class="font-semibold text-slate-700">27</span>
+                                    <input id="act1-x1" type="number" placeholder="x = ?"
+                                        class="mt-1.5 w-20 mx-auto block text-center py-1.5 px-2 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold text-blue-700">
+                                </td>
+                                <td class="py-3 px-2 border-t border-sky-200">
+                                    <span class="font-semibold text-slate-700">64</span>
+                                    <input id="act1-x2" type="number" placeholder="x = ?"
+                                        class="mt-1.5 w-20 mx-auto block text-center py-1.5 px-2 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold text-blue-700">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button onclick="checkActivity1()" class="btn-primary text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow">
+                    <i class="fa-solid fa-check mr-1.5"></i>Kiểm tra đáp án
+                </button>
+                <div id="feedback-act1" class="mt-3 hidden rounded-xl p-3 text-sm font-medium"></div>
+            </div>
+
+            <!-- Theory Box -->
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-5 border-2 border-blue-200 shadow-sm">
+                <h3 class="font-extrabold text-blue-900 text-lg flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-book-open text-blue-600"></i> Kiến thức trọng tâm
+                </h3>
+                <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                    <li class="bg-white/80 p-3.5 rounded-2xl border border-blue-100">
+                        <strong class="text-blue-800">Định nghĩa:</strong> Căn bậc ba của số thực $a$ là số thực $x$ thỏa mãn $x^3 = a$. Kí hiệu: $\sqrt[3]{a}$.
+                        <div class="text-center font-bold text-blue-700 text-lg mt-1">$\sqrt[3]{a} = x \iff x^3 = a$</div>
+                    </li>
+                    <li class="bg-white/80 p-3.5 rounded-2xl border border-blue-100">
+                        <strong class="text-blue-800">Chú ý quan trọng:</strong> Mỗi số thực $a$ (dương, âm hay bằng $0$) đều có <strong>duy nhất một</strong> căn bậc ba. Số $3$ gọi là <em>chỉ số của căn</em>.
+                    </li>
+                    <li class="bg-white/80 p-3.5 rounded-2xl border border-blue-100">
+                        <strong class="text-blue-800">Nhận xét:</strong> Với mọi số thực $a$, ta luôn có:
+                        <div class="text-center font-bold text-emerald-700 text-lg mt-1">$(\sqrt[3]{a})^3 = \sqrt[3]{a^3} = a$</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Example 1 with Toggle Steps -->
+            <div class="glass-card rounded-3xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-slate-800 mb-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>Ví dụ 1: Tính &amp; chứng tỏ
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-800 mb-2">a) Chứng tỏ $\sqrt[3]{64} = 4$</p>
+                        <button onclick="toggleStep('ex1a')" class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100">
+                            <i class="fa-solid fa-eye mr-1"></i>Xem lời giải
+                        </button>
+                        <div id="ex1a" class="hidden mt-2 text-slate-700 bg-white p-2.5 rounded-xl border border-blue-100">
+                            Vì $4^3 = 64$ nên $\sqrt[3]{64} = 4$.<br>Hoặc $\sqrt[3]{64} = \sqrt[3]{4^3} = 4$.
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-800 mb-2">b) Tính $\sqrt[3]{0}$</p>
+                        <button onclick="toggleStep('ex1b')" class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100">
+                            <i class="fa-solid fa-eye mr-1"></i>Xem lời giải
+                        </button>
+                        <div id="ex1b" class="hidden mt-2 text-slate-700 bg-white p-2.5 rounded-xl border border-blue-100">
+                            Vì $0^3 = 0$ nên $\sqrt[3]{0} = 0$.
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-800 mb-2">c) Tính $\sqrt[3]{-27}$</p>
+                        <button onclick="toggleStep('ex1c')" class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100">
+                            <i class="fa-solid fa-eye mr-1"></i>Xem lời giải
+                        </button>
+                        <div id="ex1c" class="hidden mt-2 text-slate-700 bg-white p-2.5 rounded-xl border border-blue-100">
+                            Vì $(-3)^3 = -27$ nên $\sqrt[3]{-27} = -3$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice 1 -->
+            <div class="glass-card rounded-3xl p-5 shadow-md">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-pen"></i> Luyện tập 1 (+15 điểm)
+                        </span>
+                        <h3 class="font-bold text-lg text-slate-800 mt-1.5">Tính các căn bậc ba sau</h3>
+                    </div>
+                    <span id="status-lt1" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Chưa làm</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <label class="font-bold text-slate-800 block mb-2">a) $\sqrt[3]{125} = ?$</label>
+                        <input id="lt1-a" type="text" inputmode="decimal" placeholder="Nhập số"
+                            class="w-full py-2 px-3 rounded-xl border border-slate-300 focus:border-blue-500 outline-none font-bold text-center">
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <label class="font-bold text-slate-800 block mb-2">b) $\sqrt[3]{0,008} = ?$</label>
+                        <input id="lt1-b" type="text" placeholder="VD: 0,2"
+                            class="w-full py-2 px-3 rounded-xl border border-slate-300 focus:border-blue-500 outline-none font-bold text-center">
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <label class="font-bold text-slate-800 block mb-2">c) $\sqrt[3]{\frac{-8}{27}} = ?$</label>
+                        <input id="lt1-c" type="text" placeholder="VD: -2/3"
+                            class="w-full py-2 px-3 rounded-xl border border-slate-300 focus:border-blue-500 outline-none font-bold text-center">
+                    </div>
+                </div>
+
+                <button onclick="checkPractice1()" class="btn-primary text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow">
+                    <i class="fa-solid fa-check-double mr-1.5"></i>Chấm điểm Luyện tập 1
+                </button>
+                <div id="feedback-lt1" class="mt-3 hidden rounded-xl p-3 text-sm font-medium"></div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="switchTab('part2')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-2xl shadow flex items-center gap-2">
+                    Tiếp theo: Phần 2 (MTCT) <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: MTCT & THỬ THÁCH NHỎ ==================== -->
+        <section id="tab-part2" class="tab-panel hidden space-y-5 animate-fade-in">
+            <div class="glass-card rounded-3xl p-5 shadow-md border-l-8 border-teal-500">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Phần 2 • Máy tính cầm tay</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Tính căn bậc ba bằng MTCT &amp; Thử thách nhỏ</h2>
+            </div>
+
+            <!-- How to press calculator -->
+            <div class="glass-card rounded-3xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-slate-800 mb-3">
+                    <i class="fa-solid fa-keyboard text-teal-600 mr-1.5"></i>Hướng dẫn bấm phím MTCT
+                </h3>
+                <div class="overflow-x-auto rounded-2xl border border-teal-200">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-teal-50 text-teal-900 font-bold">
+                            <tr>
+                                <th class="py-2.5 px-3">Phép tính</th>
+                                <th class="py-2.5 px-3">Bấm các phím</th>
+                                <th class="py-2.5 px-3">Kết quả</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-teal-100 bg-white">
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold">$\sqrt[3]{343}$</td>
+                                <td class="py-2.5 px-3"><kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">SHIFT</kbd> + <kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">$\sqrt[3]{\Box}$</kbd> + <kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">343</kbd> + <kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">=</kbd></td>
+                                <td class="py-2.5 px-3 font-bold text-teal-700">$7$</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold">$\sqrt[3]{12}$</td>
+                                <td class="py-2.5 px-3"><kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">SHIFT</kbd> + <kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">$\sqrt[3]{\Box}$</kbd> + <kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">12</kbd> + <kbd class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold">=</kbd></td>
+                                <td class="py-2.5 px-3 font-bold text-teal-700">$\approx 2,289428485$</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold">$\sqrt[3]{3,25}$</td>
+                                <td class="py-2.5 px-3">Làm tròn đến chữ số thập phân thứ 2</td>
+                                <td class="py-2.5 px-3 font-bold text-teal-700">$\approx 1,48$</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Interactive Mini Cube Root Calculator -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-3xl p-5 shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-sky-400"></i> Máy tính Căn bậc ba Mini
+                    </h3>
+                    <span class="text-[11px] bg-sky-500/20 text-sky-300 px-2.5 py-1 rounded-full font-semibold">Dùng thử ngay</span>
+                </div>
+                <p class="text-slate-300 text-xs sm:text-sm mb-3">Nhập một số thực $a$ bất kỳ (số nguyên, thập phân hoặc số âm) để tính $\sqrt[3]{a}$:</p>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="calc-input" type="number" step="any" placeholder="Ví dụ: 45 hoặc -18 hoặc 3.25"
+                        class="flex-1 bg-slate-700/80 border border-slate-600 text-white placeholder-slate-400 rounded-xl px-4 py-3 text-base font-bold outline-none focus:border-sky-400">
+                    <button onclick="runMiniCalc()" class="bg-sky-500 hover:bg-sky-400 text-white font-bold px-5 py-3 rounded-xl shadow transition">
+                        Tính $\sqrt[3]{a}$
+                    </button>
+                </div>
+                <div id="calc-result" class="mt-3 bg-slate-950/60 rounded-2xl p-4 border border-slate-700 hidden">
+                    <p class="text-slate-400 text-xs">Kết quả chính xác (9 chữ số thập phân):</p>
+                    <p id="calc-exact" class="text-2xl font-extrabold text-emerald-400 mt-0.5 font-mono"></p>
+                    <p id="calc-round" class="text-sm text-sky-300 mt-1"></p>
+                </div>
+            </div>
+
+            <!-- Practice 2 -->
+            <div class="glass-card rounded-3xl p-5 shadow-md">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-pen"></i> Luyện tập 2 (+10 điểm)
+                        </span>
+                        <h3 class="font-bold text-lg text-slate-800 mt-1.5">Làm tròn kết quả</h3>
+                    </div>
+                    <span id="status-lt2" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Chưa làm</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-700 mb-3">
+                    Sử dụng máy tính ở trên, tính $\sqrt[3]{45}$ và làm tròn kết quả với độ chính xác $0,005$ (tức là đến chữ số thập phân thứ hai):
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="lt2-input" type="text" placeholder="Ví dụ: 3,56"
+                        class="flex-1 max-w-xs py-2.5 px-4 rounded-xl border border-slate-300 focus:border-blue-500 outline-none font-bold text-center">
+                    <button onclick="checkPractice2()" class="btn-primary text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow">
+                        Kiểm tra
+                    </button>
+                </div>
+                <div id="feedback-lt2" class="mt-3 hidden rounded-xl p-3 text-sm font-medium"></div>
+            </div>
+
+            <!-- Small Challenge -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-5 border-2 border-amber-200 shadow-sm">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="inline-flex items-center gap-1 text-xs font-bold bg-orange-100 text-orange-800 px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-puzzle-piece"></i> Thử thách nhỏ (+10 điểm)
+                    </span>
+                    <span id="status-ch1" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-slate-500">Chưa làm</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-800 mb-2">Có thể xếp 125 khối lập phương đơn vị (cạnh 1 cm) thành một khối lập phương lớn được không?</h3>
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                    <button onclick="checkChallenge(true)" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-emerald-800 font-bold py-3 px-4 rounded-2xl transition">
+                        <i class="fa-solid fa-check mr-1"></i> Có thể xếp được
+                    </button>
+                    <button onclick="checkChallenge(false)" class="bg-white hover:bg-rose-50 border-2 border-rose-300 text-rose-800 font-bold py-3 px-4 rounded-2xl transition">
+                        <i class="fa-solid fa-xmark mr-1"></i> Không xếp được
+                    </button>
+                </div>
+                <div id="feedback-ch1" class="mt-3 hidden rounded-xl p-3 text-sm font-medium"></div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="switchTab('part1')" class="bg-white border border-slate-300 text-slate-700 font-bold px-4 py-3 rounded-2xl">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Phần 1
+                </button>
+                <button onclick="switchTab('part3')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-2xl shadow">
+                    Phần 3: Căn thức <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CĂN THỨC BẬC BA ==================== -->
+        <section id="tab-part3" class="tab-panel hidden space-y-5 animate-fade-in">
+            <div class="glass-card rounded-3xl p-5 shadow-md border-l-8 border-purple-500">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Phần 3 • Biểu thức đại số</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Căn thức bậc ba</h2>
+            </div>
+
+            <!-- Theory -->
+            <div class="bg-gradient-to-br from-purple-50 to-fuchsia-50 rounded-3xl p-5 border-2 border-purple-200">
+                <h3 class="font-extrabold text-purple-900 text-lg mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-purple-600"></i> Định nghĩa &amp; Chú ý
+                </h3>
+                <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+                    <li class="bg-white/80 p-3 rounded-2xl"><strong>Căn thức bậc ba</strong> là biểu thức có dạng $\sqrt[3]{A}$, trong đó $A$ là một biểu thức đại số.</li>
+                    <li class="bg-white/80 p-3 rounded-2xl">Hằng đẳng thức quan trọng: <span class="font-bold text-purple-800">$(\sqrt[3]{A})^3 = \sqrt[3]{A^3} = A$</span> (với mọi biểu thức $A$).</li>
+                    <li class="bg-white/80 p-3 rounded-2xl">Để tính giá trị $\sqrt[3]{A}$ tại giá trị cho trước của biến, ta thay giá trị đó vào biểu thức rồi tính căn bậc ba.</li>
+                </ul>
+            </div>
+
+            <!-- Example 3 & 4 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card rounded-3xl p-5 shadow-md">
+                    <h3 class="font-bold text-slate-800 mb-2">Ví dụ 3: Tính giá trị $\sqrt[3]{2x+5}$</h3>
+                    <p class="text-sm text-slate-600 mb-3">a) Tại $x = 60$ &nbsp;&nbsp; b) Tại $x = -6,5$</p>
+                    <button onclick="toggleStep('ex3')" class="text-xs font-bold text-purple-700 bg-purple-100 px-3 py-1.5 rounded-lg hover:bg-purple-200">
+                        <i class="fa-solid fa-eye mr-1"></i>Xem lời giải từng bước
+                    </button>
+                    <div id="ex3" class="hidden mt-3 text-sm bg-slate-50 p-3 rounded-xl border border-purple-100 space-y-2">
+                        <p><strong>a)</strong> Với $x = 60$: $\sqrt[3]{2 \cdot 60 + 5} = \sqrt[3]{125} = \sqrt[3]{5^3} = 5$.</p>
+                        <p><strong>b)</strong> Với $x = -6,5$: $\sqrt[3]{2 \cdot (-6,5) + 5} = \sqrt[3]{-8} = \sqrt[3]{(-2)^3} = -2$.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 shadow-md">
+                    <h3 class="font-bold text-slate-800 mb-2">Ví dụ 4: Rút gọn biểu thức</h3>
+                    <p class="text-sm text-slate-600 mb-3">$-x + 5 + \sqrt[3]{x^3 + 3x^2 + 3x + 1}$</p>
+                    <button onclick="toggleStep('ex4')" class="text-xs font-bold text-purple-700 bg-purple-100 px-3 py-1.5 rounded-lg hover:bg-purple-200">
+                        <i class="fa-solid fa-eye mr-1"></i>Xem lời giải từng bước
+                    </button>
+                    <div id="ex4" class="hidden mt-3 text-sm bg-slate-50 p-3 rounded-xl border border-purple-100 space-y-2">
+                        <p>Ta có $x^3 + 3x^2 + 3x + 1 = (x+1)^3$.</p>
+                        <p>Do đó: $-x + 5 + \sqrt[3]{(x+1)^3} = -x + 5 + (x+1) = 6$.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice 3 -->
+            <div class="glass-card rounded-3xl p-5 shadow-md space-y-4">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-pen"></i> Luyện tập 3 (+15 điểm)
+                        </span>
+                        <h3 class="font-bold text-lg text-slate-800 mt-1.5">Tính giá trị &amp; Rút gọn</h3>
+                    </div>
+                    <span id="status-lt3" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Chưa làm</span>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-800 mb-2">a) Tính giá trị của $\sqrt[3]{5x-1}$:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2">
+                                <span class="whitespace-nowrap font-medium">Tại $x = 0$:</span>
+                                <input id="lt3-a1" type="number" placeholder="?" class="w-full py-2 px-3 rounded-xl border border-slate-300 text-center font-bold outline-none focus:border-purple-500">
+                            </label>
+                            <label class="flex items-center gap-2">
+                                <span class="whitespace-nowrap font-medium">Tại $x = -1,4$:</span>
+                                <input id="lt3-a2" type="number" placeholder="?" class="w-full py-2 px-3 rounded-xl border border-slate-300 text-center font-bold outline-none focus:border-purple-500">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <p class="font-bold text-slate-800 mb-2">b) Rút gọn $\sqrt[3]{x^3 - 3x^2 + 3x - 1}$ ta được kết quả nào?</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <label class="cursor-pointer bg-white border border-slate-300 rounded-xl p-2.5 text-center font-bold has-[:checked]:border-purple-600 has-[:checked]:bg-purple-50">
+                                <input type="radio" name="lt3-b" value="x+1" class="hidden"> $x + 1$
+                            </label>
+                            <label class="cursor-pointer bg-white border border-slate-300 rounded-xl p-2.5 text-center font-bold has-[:checked]:border-purple-600 has-[:checked]:bg-purple-50">
+                                <input type="radio" name="lt3-b" value="x-1" class="hidden"> $x - 1$
+                            </label>
+                            <label class="cursor-pointer bg-white border border-slate-300 rounded-xl p-2.5 text-center font-bold has-[:checked]:border-purple-600 has-[:checked]:bg-purple-50">
+                                <input type="radio" name="lt3-b" value="1-x" class="hidden"> $1 - x$
+                            </label>
+                            <label class="cursor-pointer bg-white border border-slate-300 rounded-xl p-2.5 text-center font-bold has-[:checked]:border-purple-600 has-[:checked]:bg-purple-50">
+                                <input type="radio" name="lt3-b" value="x-3" class="hidden"> $x - 3$
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="checkPractice3()" class="btn-primary text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow">
+                    <i class="fa-solid fa-check-double mr-1.5"></i>Chấm điểm Luyện tập 3
+                </button>
+                <div id="feedback-lt3" class="mt-3 hidden rounded-xl p-3 text-sm font-medium"></div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="switchTab('part2')" class="bg-white border border-slate-300 text-slate-700 font-bold px-4 py-3 rounded-2xl">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Phần 2
+                </button>
+                <button onclick="switchTab('part4')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-2xl shadow">
+                    Phần 4: Bài tập SGK <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: BÀI TẬP SGK 3.23 - 3.27 ==================== -->
+        <section id="tab-part4" class="tab-panel hidden space-y-5 animate-fade-in">
+            <div class="glass-card rounded-3xl p-5 shadow-md border-l-8 border-rose-500">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Phần 4 • Luyện tập tổng hợp</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Bài tập SGK (3.23 – 3.27)</h2>
+                <p class="text-sm text-slate-600 mt-1">Hoàn thành các bài tập sau để ghi điểm cao nhất vào <strong>Bảng xếp hạng</strong> nhé!</p>
+            </div>
+
+            <div id="exercises-container" class="space-y-4">
+                <!-- Populated dynamically by JS for clean, maintainable logic -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: BẢNG XẾP HẠNG ==================== -->
+        <section id="tab-leaderboard" class="tab-panel hidden space-y-5 animate-fade-in">
+            <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 rounded-3xl p-6 text-white shadow-xl text-center">
+                <i class="fa-solid fa-trophy text-4xl text-amber-300 mb-2"></i>
+                <h2 class="text-2xl font-extrabold">Bảng Xếp Hạng Lớp Học</h2>
+                <p class="text-sky-100 text-sm mt-1">So sánh điểm số và tiến độ hoàn thành cùng các bạn!</p>
+                <div class="inline-flex items-center gap-2 mt-3 bg-white/15 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="sync-status">Đang đồng bộ trực tuyến...</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-md">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-slate-500 text-xs uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="py-3 px-2 text-center w-14">Hạng</th>
+                                <th class="py-3 px-2">Học sinh</th>
+                                <th class="py-3 px-2 text-center">Lớp</th>
+                                <th class="py-3 px-2 text-center">Tiến độ</th>
+                                <th class="py-3 px-2 text-right">Điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body" class="divide-y divide-slate-100">
+                            <tr>
+                                <td colspan="5" class="text-center py-8 text-slate-400">Đang tải bảng xếp hạng...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FIREBASE & APP SCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global app state
+        const TOTAL_TASKS = 15; // 1 (Act1) + 1 (LT1) + 1 (LT2) + 1 (Ch1) + 1 (LT3) + 10 (Quiz 3.23-3.27)
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'toan9-bai10-default';
+        let useFirestore = false;
+
+        // Current student session state
+        window.student = {
+            id: '',
+            name: '',
+            className: '',
+            score: 0,
+            completed: {}, // { taskId: pointsEarned }
+            updatedAt: Date.now()
+        };
+
+        // Quiz data for SGK Exercises 3.23 - 3.27 (10 interactive questions = 100 pts)
+        const exercises = [
+            { id: 'q323a', label: 'Bài 3.23a (+10đ)', q: 'Tính $\\sqrt[3]{216}$:', opts: ['6', '-6', '16', '36'], ans: '6', explain: 'Vì $6^3 = 216$ nên $\\sqrt[3]{216} = 6$.' },
+            { id: 'q323b', label: 'Bài 3.23b (+10đ)', q: 'Tính $\\sqrt[3]{-512}$:', opts: ['8', '-8', '-6', '-9'], ans: '-8', explain: 'Vì $(-8)^3 = -512$ nên $\\sqrt[3]{-512} = -8$.' },
+            { id: 'q323c', label: 'Bài 3.23c (+10đ)', q: 'Tính $\\sqrt[3]{-0,001}$:', opts: ['0,1', '-0,1', '-0,01', '-1'], ans: '-0,1', explain: 'Vì $(-0,1)^3 = -0,001$ nên $\\sqrt[3]{-0,001} = -0,1$.' },
+            { id: 'q323d', label: 'Bài 3.23d (+10đ)', q: 'Tính $\\sqrt[3]{1,331}$:', opts: ['1,1', '1,3', '1,01', '1,2'], ans: '1,1', explain: 'Vì $1,1^3 = 1,331$ nên $\\sqrt[3]{1,331} = 1,1$.' },
+            { id: 'q324a', label: 'Bài 3.24a (+10đ)', q: 'Làm tròn $\\sqrt[3]{2,1}$ đến chữ số thập phân thứ hai:', opts: ['1,28', '1,29', '1,30', '1,25'], ans: '1,28', explain: '$\\sqrt[3]{2,1} \\approx 1,280579... \\approx 1,28$.' },
+            { id: 'q324b', label: 'Bài 3.24b (+10đ)', q: 'Làm tròn $\\sqrt[3]{-18}$ đến chữ số thập phân thứ hai:', opts: ['-2,62', '-2,63', '-2,60', '2,62'], ans: '-2,62', explain: '$\\sqrt[3]{-18} \\approx -2,620741... \\approx -2,62$.' },
+            { id: 'q324cd', label: 'Bài 3.24c,d (+10đ)', q: 'Cặp giá trị làm tròn (2 chữ số thập phân) của $\\sqrt[3]{-28}$ và $\\sqrt[3]{0,35}$ là:', opts: ['-3,04 và 0,70', '-3,03 và 0,71', '-3,04 và 0,71', '-3,05 và 0,70'], ans: '-3,04 và 0,70', explain: '$\\sqrt[3]{-28} \\approx -3,0365... \\approx -3,04$; $\\sqrt[3]{0,35} \\approx 0,7047... \\approx 0,70$.' },
+            { id: 'q325', label: 'Bài 3.25 (+10đ)', q: 'Một thùng tôn hình lập phương có thể tích $730\\text{ dm}^3$. Cạnh thùng khoảng bao nhiêu dm?', opts: ['8 dm', '9 dm', '10 dm', '7 dm'], ans: '9 dm', explain: 'Ta có $9^3 = 729 \\approx 730$ nên $\\sqrt[3]{730} \\approx 9\\text{ dm}$.' },
+            { id: 'q326', label: 'Bài 3.26 (+10đ)', q: 'Rút gọn $\\sqrt[3]{(1-\\sqrt{2})^3}$, $\\sqrt[3]{(2\\sqrt{2}+1)^3}$, $(\\sqrt[3]{\\sqrt{2}+1})^3$ lần lượt được:', opts: ['$1-\\sqrt{2}$; $2\\sqrt{2}+1$; $\\sqrt{2}+1$', '$\\sqrt{2}-1$; $2\\sqrt{2}+1$; $\\sqrt{2}+1$', '$1-\\sqrt{2}$; $2\\sqrt{2}-1$; $\\sqrt{2}+1$', '$1+\\sqrt{2}$; $2\\sqrt{2}+1$; $\\sqrt{2}-1$'], ans: '$1-\\sqrt{2}$; $2\\sqrt{2}+1$; $\\sqrt{2}+1$', explain: 'Áp dụng $\\sqrt[3]{A^3} = (\\sqrt[3]{A})^3 = A$ với mọi $A$.' },
+            { id: 'q327', label: 'Bài 3.27 (+10đ)', q: 'Rút gọn $\\sqrt[3]{27x^3 - 27x^2 + 9x - 1}$ rồi tính giá trị tại $x = 7$:', opts: ['19', '20', '21', '22'], ans: '20', explain: '$27x^3 - 27x^2 + 9x - 1 = (3x-1)^3 \\Rightarrow \\sqrt[3]{(3x-1)^3} = 3x-1$. Tại $x = 7$: $3\\cdot 7 - 1 = 20$.' }
+        ];
+
+        // Render Exercises UI
+        function renderExercises() {
+            const container = document.getElementById('exercises-container');
+            container.innerHTML = exercises.map((ex, idx) => `
+                <div class="glass-card rounded-3xl p-5 shadow-md">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-1 rounded-full">${ex.label}</span>
+                        <span id="status-${ex.id}" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Chưa làm</span>
+                    </div>
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">${idx + 1}. ${ex.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${ex.opts.map(opt => `
+                            <button type="button" onclick="answerQuiz('${ex.id}', '${opt.replace(/'/g, "\\'")}')"
+                                class="text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50 font-semibold text-sm transition active:scale-[0.98]">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${ex.id}" class="mt-3 hidden rounded-xl p-3 text-sm font-medium"></div>
+                </div>
+            `).join('');
+            reRenderMath(container);
+        }
+
+        function reRenderMath(el = document.body) {
+            if (window.renderMathInElement) {
+                window.renderMathInElement(el, {
+                    delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }]
+                });
+            }
+        }
+
+        // Toast notification (replaces alert)
+        window.showToast = function(msg, type = 'success') {
+            const c = document.getElementById('toast-container');
+            const colors = type === 'success'
+                ? 'bg-emerald-600 text-white'
+                : type === 'error'
+                ? 'bg-rose-600 text-white'
+                : 'bg-blue-600 text-white';
+            const el = document.createElement('div');
+            el.className = `${colors} px-4 py-3 rounded-2xl shadow-xl font-semibold text-sm text-center animate-fade-in`;
+            el.innerHTML = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.remove(); }, 2600);
+        };
+
+        // Mark task completed & add points (only once per task)
+        function awardTask(taskId, points, msg) {
+            const already = !!window.student.completed[taskId];
+            if (!already) {
+                window.student.completed[taskId] = points;
+                window.student.score = Object.values(window.student.completed).reduce((a, b) => a + b, 0);
+                window.student.updatedAt = Date.now();
+                updateHeaderUI();
+                saveStudentScore();
+                showToast(`+${points} điểm! ${msg}`, 'success');
+            } else {
+                showToast(`Đúng rồi! (Em đã nhận điểm phần này rồi)`, 'info');
+            }
+            const badge = document.getElementById(`status-${taskId}`);
+            if (badge) {
+                badge.textContent = 'Đã xong';
+                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+            }
+        }
+
+        function setFeedback(id, ok, html) {
+            const el = document.getElementById(id);
+            el.className = ok
+                ? 'mt-3 rounded-xl p-3 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200'
+                : 'mt-3 rounded-xl p-3 text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200';
+            el.innerHTML = html;
+            el.classList.remove('hidden');
+            reRenderMath(el);
+        }
+
+        function updateHeaderUI() {
+            document.getElementById('header-student-name').textContent = window.student.name || 'Học sinh';
+            const clsEl = document.getElementById('header-student-class');
+            if (window.student.className) {
+                clsEl.textContent = window.student.className;
+                clsEl.classList.remove('hidden');
+            } else {
+                clsEl.classList.add('hidden');
+            }
+            document.getElementById('header-score').textContent = window.student.score;
+            const doneCount = Object.keys(window.student.completed).length;
+            const pct = Math.min(100, Math.round((doneCount / TOTAL_TASKS) * 100));
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${doneCount}/${TOTAL_TASKS} nhiệm vụ (${pct}%)`;
+        }
+
+        // Initialize Firebase safely with custom token or anonymous auth
+        async function initFirebase() {
+            const syncStatus = document.getElementById('sync-status');
+            const syncDot = document.getElementById('sync-dot');
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    syncStatus.textContent = 'Chế độ cục bộ (chỉ lưu phiên hiện tại)';
+                    syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                    renderLeaderboard([]);
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                useFirestore = true;
+                syncStatus.textContent = 'Đang đồng bộ trực tuyến';
+                syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+
+                // Listen to public leaderboard (simple collection query - no orderBy/where)
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'toan9_bai10_scores');
+                onSnapshot(colRef, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    // Sort in JS memory
+                    list.sort((a, b) => (b.score || 0) - (a.score || 0) || (a.updatedAt || 0) - (b.updatedAt || 0));
+                    renderLeaderboard(list);
+                }, (err) => {
+                    console.warn('Firestore snapshot error:', err);
+                    syncStatus.textContent = 'Không thể tải BXH trực tuyến';
+                    syncDot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                });
+            } catch (e) {
+                console.warn('Firebase init fallback:', e);
+                syncStatus.textContent = 'Chế độ cục bộ';
+                syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                renderLeaderboard([]);
+            }
+        }
+
+        async function saveStudentScore() {
+            if (!window.student.name) return;
+            // Always update local leaderboard preview
+            if (!useFirestore || !currentUser) {
+                renderLeaderboard([window.student]);
+                return;
+            }
+            try {
+                const docId = window.student.id;
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'toan9_bai10_scores', docId);
+                await setDoc(ref, {
+                    name: window.student.name,
+                    className: window.student.className,
+                    score: window.student.score,
+                    doneCount: Object.keys(window.student.completed).length,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {
+                console.warn('Save score error:', e);
+            }
+        }
+
+        function renderLeaderboard(list) {
+            const tbody = document.getElementById('leaderboard-body');
+            if (!list || list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-400">Chưa có học sinh nào hoàn thành. Hãy là người đầu tiên nhé!</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map((item, i) => {
+                const rankBadge = i === 0
+                    ? '<span class="inline-flex w-7 h-7 rounded-full bg-amber-400 text-white font-extrabold items-center justify-center shadow">🥇</span>'
+                    : i === 1
+                    ? '<span class="inline-flex w-7 h-7 rounded-full bg-slate-300 text-slate-800 font-extrabold items-center justify-center shadow">🥈</span>'
+                    : i === 2
+                    ? '<span class="inline-flex w-7 h-7 rounded-full bg-amber-700/80 text-white font-extrabold items-center justify-center shadow">🥉</span>'
+                    : `<span class="font-bold text-slate-500">${i + 1}</span>`;
+                const isMe = item.id === window.student.id;
+                const done = item.doneCount ?? Object.keys(item.completed || {}).length;
+                return `
+                    <tr class="${isMe ? 'bg-sky-50 font-semibold' : 'hover:bg-slate-50'}">
+                        <td class="py-3 px-2 text-center">${rankBadge}</td>
+                        <td class="py-3 px-2 text-slate-800">${item.name || 'Học sinh'} ${isMe ? '<span class="text-[10px] bg-blue-600 text-white px-1.5 py-0.5 rounded-full ml-1">Em</span>' : ''}</td>
+                        <td class="py-3 px-2 text-center text-slate-600">${item.className || '—'}</td>
+                        <td class="py-3 px-2 text-center text-xs text-slate-600">${done}/${TOTAL_TASKS}</td>
+                        <td class="py-3 px-2 text-right font-extrabold text-amber-600">${item.score || 0}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== INTERACTIVE HANDLERS ====================
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                if (b.dataset.tab === tabName) {
+                    b.classList.add('tab-active');
+                } else {
+                    b.classList.remove('tab-active');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.toggleStep = function(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+            reRenderMath(el);
+        };
+
+        window.checkActivity1 = function() {
+            const x1 = Number(document.getElementById('act1-x1').value);
+            const x2 = Number(document.getElementById('act1-x2').value);
+            if (x1 === 3 && x2 === 4) {
+                setFeedback('feedback-act1', true, 'Chính xác! Vì $3^3 = 27$ và $4^3 = 64$.');
+                awardTask('act1', 10, 'Hoàn thành Hoạt động 1!');
+            } else {
+                setFeedback('feedback-act1', false, 'Chưa đúng rồi! Gợi ý: Tìm số nào lập phương lên bằng $27$ và số nào lập phương lên bằng $64$.');
+            }
+        };
+
+        window.checkPractice1 = function() {
+            const a = document.getElementById('lt1-a').value.trim().replace(',', '.');
+            const b = document.getElementById('lt1-b').value.trim().replace(',', '.');
+            const c = document.getElementById('lt1-c').value.trim().replace(/\s+/g, '');
+            const okA = Number(a) === 5;
+            const okB = Math.abs(Number(b) - 0.2) < 1e-6;
+            const okC = c === '-2/3' || c === '-(2/3)';
+            if (okA && okB && okC) {
+                setFeedback('feedback-lt1', true, 'Xuất sắc! a) $5$; b) $0,2$; c) $-\\frac{2}{3}$.');
+                awardTask('lt1', 15, 'Hoàn thành Luyện tập 1!');
+            } else {
+                setFeedback('feedback-lt1', false, `Hãy kiểm tra lại nhé! (a: ${okA ? '✓' : '✗'}, b: ${okB ? '✓' : '✗'}, c: ${okC ? '✓' : '✗'}). Gợi ý câu c: nhập dạng <strong>-2/3</strong>.`);
+            }
+        };
+
+        window.runMiniCalc = function() {
+            const raw = document.getElementById('calc-input').value;
+            if (raw === '') { showToast('Em hãy nhập một số trước nhé!', 'info'); return; }
+            const val = Number(raw);
+            const res = Math.cbrt(val);
+            document.getElementById('calc-result').classList.remove('hidden');
+            document.getElementById('calc-exact').textContent = Number.isInteger(res) ? res : res.toFixed(9).replace('.', ',');
+            document.getElementById('calc-round').textContent = `Làm tròn đến chữ số thập phân thứ hai: ${res.toFixed(2).replace('.', ',')}`;
+        };
+
+        window.checkPractice2 = function() {
+            const v = document.getElementById('lt2-input').value.trim().replace(',', '.');
+            if (v === '3.56') {
+                setFeedback('feedback-lt2', true, 'Chính xác! $\\sqrt[3]{45} \\approx 3,556893... \\approx 3,56$.');
+                awardTask('lt2', 10, 'Hoàn thành Luyện tập 2!');
+            } else {
+                setFeedback('feedback-lt2', false, 'Chưa chính xác. Em hãy thử bấm số <strong>45</strong> vào máy tính mini ở trên và làm tròn đến 2 chữ số thập phân nhé!');
+            }
+        };
+
+        window.checkChallenge = function(choice) {
+            if (choice === true) {
+                setFeedback('feedback-ch1', true, 'Đúng rồi! Vì $125 = 5^3$, nên ta có thể xếp thành một khối lập phương lớn cạnh $5\\text{ cm}$ (mỗi chiều 5 khối).');
+                awardTask('ch1', 10, 'Giải đúng Thử thách nhỏ!');
+            } else {
+                setFeedback('feedback-ch1', false, 'Chưa đúng đâu! Hãy thử tính $\\sqrt[3]{125}$ xem có phải số nguyên không nhé.');
+            }
+        };
+
+        window.checkPractice3 = function() {
+            const a1 = Number(document.getElementById('lt3-a1').value);
+            const a2 = Number(document.getElementById('lt3-a2').value);
+            const b = document.querySelector('input[name="lt3-b"]:checked')?.value;
+            if (a1 === -1 && a2 === -2 && b === 'x-1') {
+                setFeedback('feedback-lt3', true, 'Tuyệt vời! a) Tại $x=0$: $-1$; tại $x=-1,4$: $-2$. b) $\\sqrt[3]{(x-1)^3} = x-1$.');
+                awardTask('lt3', 15, 'Hoàn thành Luyện tập 3!');
+            } else {
+                setFeedback('feedback-lt3', false, 'Có ý chưa chính xác rồi. Gợi ý: $5(-1,4)-1 = -8$ và $x^3 - 3x^2 + 3x - 1 = (x-1)^3$.');
+            }
+        };
+
+        window.answerQuiz = function(id, chosen) {
+            const ex = exercises.find(e => e.id === id);
+            if (!ex) return;
+            if (chosen === ex.ans) {
+                setFeedback(`feedback-${id}`, true, `Chính xác! ${ex.explain}`);
+                awardTask(id, 10, 'Làm đúng bài tập SGK!');
+            } else {
+                setFeedback(`feedback-${id}`, false, `Chưa đúng rồi. Em thử suy nghĩ và chọn lại nhé!`);
+            }
+        };
+
+        // ==================== EVENT LISTENERS ====================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('btn-open-leaderboard').addEventListener('click', () => switchTab('leaderboard'));
+
+        document.getElementById('btn-switch-student').addEventListener('click', () => {
+            document.getElementById('login-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-start').addEventListener('click', () => {
+            const name = document.getElementById('input-name').value.trim();
+            const cls = document.getElementById('input-class').value.trim();
+            const err = document.getElementById('login-error');
+            if (!name) {
+                err.textContent = 'Vui lòng nhập Họ và tên của em để bắt đầu nhé!';
+                err.classList.remove('hidden');
+                return;
+            }
+            err.classList.add('hidden');
+            window.student.name = name;
+            window.student.className = cls;
+            if (!window.student.id) {
+                window.student.id = 'hs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            }
+            updateHeaderUI();
+            document.getElementById('login-modal').classList.add('hidden');
+            showToast(`Chào mừng <strong>${name}</strong> đến với Bài 10!`, 'info');
+            saveStudentScore();
+        });
+
+        // Allow Enter key on login
+        document.getElementById('input-name').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('btn-start').click();
+        });
+
+        // Boot app
+        renderExercises();
+        initFirebase();
+    </script>
+</body>
+</html>
